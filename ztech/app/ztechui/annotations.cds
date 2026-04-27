@@ -1,0 +1,1 @@
+using ed as service from '../../srv/employee_service';

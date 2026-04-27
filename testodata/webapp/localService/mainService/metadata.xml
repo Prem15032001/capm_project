@@ -1,0 +1,1081 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="LORD_MY_QUOTATION_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Note" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="Index"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="SD Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Index" Type="Edm.Int32" Nullable="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Title" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOnDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date created" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOnTime" Type="Edm.Time" Precision="0" sap:label="Created at" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Created" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOnDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Changed on" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOnTime" Type="Edm.Time" Precision="0" sap:label="Changed At" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Changed" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Content" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Country" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CountryKey"/>
+                </Key>
+                <Property Name="CountryKey" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Country/Reg." sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CountryName" Type="Edm.String" Nullable="false" MaxLength="15" sap:label="Country/Region" sap:creatable="false" sap:updatable="false"/>
+            </EntityType>
+            <EntityType Name="MaterialPrice" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="MaterialId"/>
+                    <PropertyRef Name="SalesOrganization"/>
+                    <PropertyRef Name="DistributionChannel"/>
+                    <PropertyRef Name="Division"/>
+                    <PropertyRef Name="Customer"/>
+                    <PropertyRef Name="UoM"/>
+                </Key>
+                <Property Name="MaterialId" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Division" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Customer" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="UoM" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Sales Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="UoMText" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Meas. Unit Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Price" Type="Edm.Decimal" Precision="8" Scale="2" sap:label="Price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="Index"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="SD Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Index" Type="Edm.Int32" Nullable="false" sap:label="INT4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Title" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjectTypeCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Class" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOnDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date created" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOnTime" Type="Edm.Time" Precision="0" sap:label="Created at" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Created" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOnDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Changed on" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedOnTime" Type="Edm.Time" Precision="0" sap:label="Changed At" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Changed" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocumentSize" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Size of SAPoffice Document (for API1)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Filename" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="mimeType" Type="Edm.String" MaxLength="128" sap:label="MIME Type" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="QuotationHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesDocumentTypeCode" Type="Edm.String" MaxLength="4" sap:label="Sales Doc. Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SoldToParty" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sold-to Party" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Division" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValidFrom" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Valid From" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValidTo" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Valid To" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestedDeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Reqd Deliv Date" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Doc. Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="NetValue" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unit="Currency" sap:label="Net Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TaxAmount" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unit="Currency" sap:label="Tax Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TotalAmount" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unit="Currency" sap:label="Total Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Rejection Sts" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Rejection stat." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessingStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Overall Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessingStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Overall Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Reference Sts" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Ref. status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemIcompletionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="All Items" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemIcompletionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IcompletionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Overall Header" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IcompletionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SoldToPartyDescription" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TermsOfPaymentDescription" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Created On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="35" sap:label="Cust. Reference" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LastUpdated" Type="Edm.Decimal" Precision="21" Scale="7" ConcurrencyMode="Fixed" sap:label="Time Stamp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesDocumentTypeDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="NoteSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderNotes" FromRole="FromRole_QuotationHeaderNotes" ToRole="ToRole_QuotationHeaderNotes"/>
+                <NavigationProperty Name="AttachmentSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderAttachments" FromRole="FromRole_QuotationHeaderAttachments" ToRole="ToRole_QuotationHeaderAttachments"/>
+                <NavigationProperty Name="PricingConditionSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderPricingConditions" FromRole="FromRole_QuotationHeaderPricingConditions" ToRole="ToRole_QuotationHeaderPricingConditions"/>
+                <NavigationProperty Name="PartnerSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderPartners" FromRole="FromRole_QuotationHeaderPartners" ToRole="ToRole_QuotationHeaderPartners"/>
+                <NavigationProperty Name="QuotationItemSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderQuotationItems" FromRole="FromRole_QuotationHeaderQuotationItems" ToRole="ToRole_QuotationHeaderQuotationItems"/>
+                <NavigationProperty Name="OutputSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationHeaderOutput" FromRole="FromRole_QuotationHeaderOutput" ToRole="ToRole_QuotationHeaderOutput"/>
+            </EntityType>
+            <EntityType Name="Message" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Type"/>
+                    <PropertyRef Name="Text"/>
+                </Key>
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Message Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Message Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Output" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationId"/>
+                    <PropertyRef Name="MessageType"/>
+                    <PropertyRef Name="MessageLanguage"/>
+                    <PropertyRef Name="PartnerFunction"/>
+                    <PropertyRef Name="MediumType"/>
+                    <PropertyRef Name="ProcessingStatus"/>
+                    <PropertyRef Name="Partner"/>
+                </Key>
+                <Property Name="QuotationId" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="SD Document" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MessageType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Message type" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MessageTypeDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MessageLanguage" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language Code" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MessageLanguageDesc" Type="Edm.String" Nullable="false" MaxLength="16" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerFunction" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Partner Role" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="PartnerFunctionDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MediumType" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Transm. Medium" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MediumTypeDesc" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Short Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessingStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Process.status" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="ProcessingStatusDesc" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Short Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Partner" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Partner" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="Action" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ActionName"/>
+                </Key>
+                <Property Name="ReturnedMessageType" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Message Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActionName" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="OData Action" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="MessageSet" Relationship="LORD_MY_QUOTATION_SRV.ActionMessages" FromRole="FromRole_ActionMessages" ToRole="ToRole_ActionMessages"/>
+                <NavigationProperty Name="QuotationHeaderSet" Relationship="LORD_MY_QUOTATION_SRV.ActionQuotationHeader" FromRole="FromRole_ActionQuotationHeader" ToRole="ToRole_ActionQuotationHeader"/>
+            </EntityType>
+            <EntityType Name="ScheduleLine" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="ItemID"/>
+                    <PropertyRef Name="SchedLineID"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemID" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SchedLineID" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Schedule Line" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SchedLineCategory" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Sched.Line Cat." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SchedLineDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Delivery Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SchedLineTime" Type="Edm.Time" Precision="0" sap:label="Arrival time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrderQty" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unit="SalesUnit" sap:label="Order Quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CorrOrderQty" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unit="SalesUnit" sap:label="Corr.qty" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ConfirmedQty" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unit="SalesUnit" sap:label="Confirmed Qty" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesUnit" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Sales Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="DeliveryBlockCode" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Delivery Block" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Quotation" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                </Key>
+                <Property Name="Search" Type="LORD_MY_QUOTATION_SRV.Search" Nullable="false"/>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Document" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SalesDocumentTypeCode" Type="Edm.String" MaxLength="4" sap:label="Sales Doc. Type" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SoldToParty" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sold-to Party" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Division" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ValidFrom" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Valid From" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ValidTo" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Valid To" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Doc. Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="NetValue" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="2" sap:unit="Currency" sap:label="Net Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Rejection Sts" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="RejectionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessingStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Overall Status" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ProcessingStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Reference Sts" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ReferenceStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Ref. status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemIcompletionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="All Items" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ItemIcompletionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IcompletionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Overall Header" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="IcompletionStatusDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SoldToPartyDescription" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="CreatedOn" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="35" sap:label="Cust. Reference" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SalesDocumentTypeDesc" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="QuotationHeaderSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationQuotationHeader" FromRole="FromRole_QuotationQuotationHeader" ToRole="ToRole_QuotationQuotationHeader"/>
+            </EntityType>
+            <EntityType Name="PricingCondition" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="ItemID"/>
+                    <PropertyRef Name="CondTypeCode"/>
+                    <PropertyRef Name="Counter"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemID" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CondTypeCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Condition Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Counter" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Counter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AmountInternal" Type="Edm.Decimal" Nullable="false" Precision="11" Scale="2" sap:unit="RateUnitInternal" sap:label="Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AmountExternal" Type="Edm.String" Nullable="false" MaxLength="16" sap:label="Field of length 16" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RateUnitExternal" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="RateUnitInternal" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="PriceUnit" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="0" sap:label="Pricing Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UnitOfMeasure" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Condition Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="ValueInternal" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:unit="Currency" sap:label="Condition Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValueExternal" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Field length 18" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Doc. Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="UnitNumerator" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="0" sap:label="Numer.for Conv." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UnitDenominator" Type="Edm.Decimal" Nullable="false" Precision="5" Scale="0" sap:label="Den. for Conv." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BaseUnitOfMeasure" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="UnitOfMeasureInternal" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Unit of Measure" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="IsInactive" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Inactive" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ConditionClass" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Condition Class" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CalculationType" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Calculat.Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="QuotationItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="ItemID"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Sales Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemID" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Item" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaterialNumber" Type="Edm.String" MaxLength="40" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ItemDescription" Type="Edm.String" MaxLength="40" sap:label="Item Descr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrderQuantity" Type="Edm.Decimal" Precision="15" Scale="3" sap:unit="SalesUnit" sap:label="Order quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesUnit" Type="Edm.String" MaxLength="3" sap:label="Sales Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesUnitDescription" Type="Edm.String" MaxLength="10" sap:label="Meas. Unit Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestedDeliveryDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Delivery Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NetAmount" Type="Edm.Decimal" Precision="15" Scale="2" sap:unit="Currency" sap:label="Net Value" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Doc. Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="RejectionReason" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="RejectionReason" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionReasonDescription" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Rejection Sts" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RejectionStatusDescription" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OverallStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Overall Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OverallStatusDescription" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Reference Sts" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReferenceStatusDescription" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="MaterialUoMSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationItemMaterialUoM" FromRole="FromRole_QuotationItemMaterialUoM" ToRole="ToRole_QuotationItemMaterialUoM"/>
+                <NavigationProperty Name="ScheduleLineSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationitemScheduleLine" FromRole="FromRole_QuotationitemScheduleLine" ToRole="ToRole_QuotationitemScheduleLine"/>
+                <NavigationProperty Name="PricingConditionSet" Relationship="LORD_MY_QUOTATION_SRV.QuotationItemPricingConditions" FromRole="FromRole_QuotationItemPricingConditions" ToRole="ToRole_QuotationItemPricingConditions"/>
+            </EntityType>
+            <EntityType Name="Partner" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QuotationID"/>
+                    <PropertyRef Name="PartnerFunction"/>
+                </Key>
+                <Property Name="QuotationID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="SD Document" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerFunction" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Partner Functn" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerFunctionDescription" Type="Edm.String" MaxLength="20" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerFunctionType" Type="Edm.String" MaxLength="2" sap:label="Partner Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Customer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name1" Type="Edm.String" MaxLength="40" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name2" Type="Edm.String" MaxLength="40" sap:label="Name 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Street" Type="Edm.String" MaxLength="60" sap:label="Street" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HouseNumber" Type="Edm.String" MaxLength="10" sap:label="House Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostalCode" Type="Edm.String" MaxLength="10" sap:label="Postal Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City" Type="Edm.String" MaxLength="40" sap:label="City" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TelephoneNumber" Type="Edm.String" MaxLength="30" sap:label="Telephone" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TelephoneNumberExtension" Type="Edm.String" MaxLength="10" sap:label="Extension" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Email" Type="Edm.String" MaxLength="241" sap:label="E-Mail Address" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CellPhoneNumber" Type="Edm.String" MaxLength="30" sap:label="Mobile Phone" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CountryCode" Type="Edm.String" MaxLength="3" sap:label="Country/Reg." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CountryDescription" Type="Edm.String" MaxLength="15" sap:label="Text (15 characters)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Material" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="MaterialId"/>
+                    <PropertyRef Name="SalesOrganization"/>
+                    <PropertyRef Name="DistributionChannel"/>
+                </Key>
+                <Property Name="MaterialId" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Material" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="MaterialDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="Search" Type="Edm.String" Nullable="false" MaxLength="35" sap:label="Search Term" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <NavigationProperty Name="MaterialDetail" Relationship="LORD_MY_QUOTATION_SRV.MaterialDetails" FromRole="FromRole_MaterialDetails" ToRole="ToRole_MaterialDetails"/>
+            </EntityType>
+            <EntityType Name="MaterialDetail" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="MaterialId"/>
+                    <PropertyRef Name="SalesOrganization"/>
+                    <PropertyRef Name="DistributionChannel"/>
+                </Key>
+                <Property Name="MaterialId" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Material" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:filterable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="MaterialGroup" Type="Edm.String" Nullable="false" MaxLength="9" sap:label="Material Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dimensions" Type="Edm.String" Nullable="false" MaxLength="32" sap:label="Size/dimensions" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Volume" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Volume" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UnitOfVolume" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Volume Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="NetWeight" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Net Weight" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UnitOfWeight" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Unit of Weight" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="BaseUoM" Type="Edm.String" MaxLength="3" sap:label="Base Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+                <NavigationProperty Name="MaterialUoMSet" Relationship="LORD_MY_QUOTATION_SRV.MaterialUoMs" FromRole="FromRole_MaterialUoMs" ToRole="ToRole_MaterialUoMs"/>
+            </EntityType>
+            <EntityType Name="MaterialUoM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="MaterialId"/>
+                    <PropertyRef Name="SalesOrganization"/>
+                    <PropertyRef Name="DistributionChannel"/>
+                    <PropertyRef Name="UoM"/>
+                </Key>
+                <Property Name="MaterialId" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="GrossWeight" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Gross Weight" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UoM" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Sales Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:semantics="unit-of-measure"/>
+                <Property Name="UoMText" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Meas. Unit Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Customizing" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="QUOTE_TYPE"/>
+                </Key>
+                <Property Name="QUOTE_TYPE" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Default Doc. Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ITEM_PRICE" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Default Item Price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HEAD_DISCOUNT" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Header Discount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ITEM_DISCOUNT" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Item Discount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PARTNER" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Sales Partner" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RED_THRESHOLD" Type="Edm.SByte" Nullable="false" sap:label="Exp. Threshold (Red)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Customer" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CustomerID"/>
+                    <PropertyRef Name="SalesOrganization"/>
+                    <PropertyRef Name="DistributionChannel"/>
+                    <PropertyRef Name="Division"/>
+                </Key>
+                <Property Name="CustomerID" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Customer" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CustomerName" Type="Edm.String" MaxLength="35" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Sales Org." sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Distr. Channel" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Division" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SalesOrganizationName" Type="Edm.String" MaxLength="20" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DistributionChannelName" Type="Edm.String" MaxLength="20" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DivisionName" Type="Edm.String" MaxLength="20" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City" Type="Edm.String" MaxLength="40" sap:label="City" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostalCode" Type="Edm.String" MaxLength="10" sap:label="Postal Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Search" Type="Edm.String" Nullable="false" MaxLength="35" sap:label="Search Term" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Currency" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CurrencyCode"/>
+                </Key>
+                <Property Name="CurrencyCode" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="Currency" sap:semantics="currency-code"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO code"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="15" sap:label="Short text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Byte" Nullable="false" sap:label="Decimals"/>
+            </EntityType>
+            <EntityType Name="SAP__UnitOfMeasure" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UnitCode"/>
+                </Key>
+                <Property Name="UnitCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Internal UoM" sap:semantics="unit-of-measure"/>
+                <Property Name="ISOCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="ISO Code"/>
+                <Property Name="ExternalCode" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Commercial"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Meas. Unit Text"/>
+                <Property Name="DecimalPlaces" Type="Edm.Int16" sap:label="Decimal Places"/>
+            </EntityType>
+            <EntityType Name="SAP__DocumentDescription" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreatedAt" Type="Edm.DateTime" Nullable="false" Precision="0" sap:label="Time Stamp"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256"/>
+                <NavigationProperty Name="Format" Relationship="LORD_MY_QUOTATION_SRV.to_format" FromRole="FromRole_to_format" ToRole="ToRole_to_format"/>
+                <NavigationProperty Name="TableColumns" Relationship="LORD_MY_QUOTATION_SRV.to_tablecolumns" FromRole="FromRole_to_tablecolumns" ToRole="ToRole_to_tablecolumns"/>
+                <NavigationProperty Name="CoverPage" Relationship="LORD_MY_QUOTATION_SRV.to_coverpage" FromRole="FromRole_to_coverpage" ToRole="ToRole_to_coverpage"/>
+                <NavigationProperty Name="Signature" Relationship="LORD_MY_QUOTATION_SRV.to_signature" FromRole="FromRole_to_signature" ToRole="ToRole_to_signature"/>
+                <NavigationProperty Name="PDFStandard" Relationship="LORD_MY_QUOTATION_SRV.to_pdfstandard" FromRole="FromRole_to_pdfstandard" ToRole="ToRole_to_pdfstandard"/>
+                <NavigationProperty Name="Hierarchy" Relationship="LORD_MY_QUOTATION_SRV.to_Hierarchy" FromRole="FromRole_to_Hierarchy" ToRole="ToRole_to_Hierarchy"/>
+                <NavigationProperty Name="Header" Relationship="LORD_MY_QUOTATION_SRV.to_header" FromRole="FromRole_to_header" ToRole="ToRole_to_header"/>
+                <NavigationProperty Name="Footer" Relationship="LORD_MY_QUOTATION_SRV.to_Footer" FromRole="FromRole_to_Footer" ToRole="ToRole_to_Footer"/>
+            </EntityType>
+            <EntityType Name="SAP__Format" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="FitToPage" Type="LORD_MY_QUOTATION_SRV.SAP__FitToPage" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Orientation" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PaperSize" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BorderSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MarginSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FontName" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Font Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Padding" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFStandard" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UsePDFAConformance" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoEnableAccessibility" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__TableColumns" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                    <PropertyRef Name="Header"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Header" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HorizontalAlignment" Type="Edm.String" Nullable="false" MaxLength="10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__CoverPage" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Title"/>
+                    <PropertyRef Name="Id"/>
+                    <PropertyRef Name="Name"/>
+                </Key>
+                <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Signature" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DoSign" Type="Edm.Boolean" Nullable="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reason" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__Hierarchy" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DistanceFromRootElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DrillStateElement" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__PDFFooter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Id"/>
+                </Key>
+                <Property Name="Right" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Left" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Center" Type="LORD_MY_QUOTATION_SRV.SAP__HeaderFooterField" Nullable="false"/>
+                <Property Name="Id" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SAP__ValueHelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="VALUEHELP"/>
+                </Key>
+                <Property Name="VALUEHELP" Type="Edm.String" Nullable="false"/>
+                <Property Name="FIELD_VALUE" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="DESCRIPTION" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="OutputMessageCT">
+                <Property Name="MessageType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Message type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Partner" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Partner" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerFunction" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Partner Role" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Medium" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Transm. Medium" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="256" sap:label="char256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="Search">
+                <Property Name="SearchTerm" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="ValueHelp">
+                <Property Name="Key" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="Field content" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="Field content" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__FitToPage">
+                <Property Name="ErrorRecoveryBehavior" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Error behavior" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsEnabled" Type="Edm.Boolean" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinimumFontSize" Type="Edm.Int32" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__HeaderFooterField">
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="256" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="MaterialDetails" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.Material" Multiplicity="1" Role="FromRole_MaterialDetails"/>
+                <End Type="LORD_MY_QUOTATION_SRV.MaterialDetail" Multiplicity="1" Role="ToRole_MaterialDetails"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_MaterialDetails">
+                        <PropertyRef Name="SalesOrganization"/>
+                        <PropertyRef Name="DistributionChannel"/>
+                        <PropertyRef Name="MaterialId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_MaterialDetails">
+                        <PropertyRef Name="SalesOrganization"/>
+                        <PropertyRef Name="DistributionChannel"/>
+                        <PropertyRef Name="MaterialId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="ActionMessages" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.Action" Multiplicity="1" Role="FromRole_ActionMessages"/>
+                <End Type="LORD_MY_QUOTATION_SRV.Message" Multiplicity="*" Role="ToRole_ActionMessages"/>
+            </Association>
+            <Association Name="ActionQuotationHeader" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.Action" Multiplicity="1" Role="FromRole_ActionQuotationHeader"/>
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="ToRole_ActionQuotationHeader"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_ActionQuotationHeader">
+                        <PropertyRef Name="ActionName"/>
+                    </Principal>
+                    <Dependent Role="ToRole_ActionQuotationHeader">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_format" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_format"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__Format" Multiplicity="1" Role="ToRole_to_format"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_format">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_tablecolumns" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_tablecolumns"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__TableColumns" Multiplicity="*" Role="ToRole_to_tablecolumns"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_tablecolumns">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_coverpage" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_coverpage"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__CoverPage" Multiplicity="*" Role="ToRole_to_coverpage"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_coverpage">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_signature" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_signature"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__Signature" Multiplicity="1" Role="ToRole_to_signature"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_signature">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_pdfstandard" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_pdfstandard"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__PDFStandard" Multiplicity="1" Role="ToRole_to_pdfstandard"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_pdfstandard">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Hierarchy" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Hierarchy"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__Hierarchy" Multiplicity="1" Role="ToRole_to_Hierarchy"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Hierarchy">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_header" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_header"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__PDFHeader" Multiplicity="1" Role="ToRole_to_header"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_header">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="to_Footer" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" Multiplicity="1" Role="FromRole_to_Footer"/>
+                <End Type="LORD_MY_QUOTATION_SRV.SAP__PDFFooter" Multiplicity="1" Role="ToRole_to_Footer"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_Footer">
+                        <PropertyRef Name="Id"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="MaterialUoMs" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.MaterialDetail" Multiplicity="1" Role="FromRole_MaterialUoMs"/>
+                <End Type="LORD_MY_QUOTATION_SRV.MaterialUoM" Multiplicity="*" Role="ToRole_MaterialUoMs"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_MaterialUoMs">
+                        <PropertyRef Name="MaterialId"/>
+                        <PropertyRef Name="SalesOrganization"/>
+                        <PropertyRef Name="DistributionChannel"/>
+                    </Principal>
+                    <Dependent Role="ToRole_MaterialUoMs">
+                        <PropertyRef Name="MaterialId"/>
+                        <PropertyRef Name="SalesOrganization"/>
+                        <PropertyRef Name="DistributionChannel"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationItemMaterialUoM" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationItem" Multiplicity="1" Role="FromRole_QuotationItemMaterialUoM"/>
+                <End Type="LORD_MY_QUOTATION_SRV.MaterialUoM" Multiplicity="*" Role="ToRole_QuotationItemMaterialUoM"/>
+            </Association>
+            <Association Name="QuotationitemScheduleLine" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationItem" Multiplicity="1" Role="FromRole_QuotationitemScheduleLine"/>
+                <End Type="LORD_MY_QUOTATION_SRV.ScheduleLine" Multiplicity="*" Role="ToRole_QuotationitemScheduleLine"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationitemScheduleLine">
+                        <PropertyRef Name="QuotationID"/>
+                        <PropertyRef Name="ItemID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationitemScheduleLine">
+                        <PropertyRef Name="QuotationID"/>
+                        <PropertyRef Name="ItemID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationItemPricingConditions" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationItem" Multiplicity="1" Role="FromRole_QuotationItemPricingConditions"/>
+                <End Type="LORD_MY_QUOTATION_SRV.PricingCondition" Multiplicity="*" Role="ToRole_QuotationItemPricingConditions"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationItemPricingConditions">
+                        <PropertyRef Name="ItemID"/>
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationItemPricingConditions">
+                        <PropertyRef Name="ItemID"/>
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationQuotationHeader" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.Quotation" Multiplicity="1" Role="FromRole_QuotationQuotationHeader"/>
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="ToRole_QuotationQuotationHeader"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationQuotationHeader">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationQuotationHeader">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderNotes" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderNotes"/>
+                <End Type="LORD_MY_QUOTATION_SRV.Note" Multiplicity="*" Role="ToRole_QuotationHeaderNotes"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderNotes">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderNotes">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderAttachments" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderAttachments"/>
+                <End Type="LORD_MY_QUOTATION_SRV.Attachment" Multiplicity="*" Role="ToRole_QuotationHeaderAttachments"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderAttachments">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderAttachments">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderOutput" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderOutput"/>
+                <End Type="LORD_MY_QUOTATION_SRV.Output" Multiplicity="*" Role="ToRole_QuotationHeaderOutput"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderOutput">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderOutput">
+                        <PropertyRef Name="QuotationId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderPricingConditions" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderPricingConditions"/>
+                <End Type="LORD_MY_QUOTATION_SRV.PricingCondition" Multiplicity="*" Role="ToRole_QuotationHeaderPricingConditions"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderPricingConditions">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderPricingConditions">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderPartners" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderPartners"/>
+                <End Type="LORD_MY_QUOTATION_SRV.Partner" Multiplicity="*" Role="ToRole_QuotationHeaderPartners"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderPartners">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderPartners">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="QuotationHeaderQuotationItems" sap:content-version="1">
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationHeader" Multiplicity="1" Role="FromRole_QuotationHeaderQuotationItems"/>
+                <End Type="LORD_MY_QUOTATION_SRV.QuotationItem" Multiplicity="*" Role="ToRole_QuotationHeaderQuotationItems"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_QuotationHeaderQuotationItems">
+                        <PropertyRef Name="QuotationID"/>
+                    </Principal>
+                    <Dependent Role="ToRole_QuotationHeaderQuotationItems">
+                        <PropertyRef Name="QuotationID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="LORD_MY_QUOTATION_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx pdf">
+                <EntitySet Name="QuotationSet" EntityType="LORD_MY_QUOTATION_SRV.Quotation" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PricingConditionSet" EntityType="LORD_MY_QUOTATION_SRV.PricingCondition" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="QuotationItemSet" EntityType="LORD_MY_QUOTATION_SRV.QuotationItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PartnerSet" EntityType="LORD_MY_QUOTATION_SRV.Partner" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MaterialSet" EntityType="LORD_MY_QUOTATION_SRV.Material" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MaterialDetailSet" EntityType="LORD_MY_QUOTATION_SRV.MaterialDetail" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MaterialUoMSet" EntityType="LORD_MY_QUOTATION_SRV.MaterialUoM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustomizingSet" EntityType="LORD_MY_QUOTATION_SRV.Customizing" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CustomerSet" EntityType="LORD_MY_QUOTATION_SRV.Customer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__Currencies" EntityType="LORD_MY_QUOTATION_SRV.SAP__Currency" sap:content-version="1"/>
+                <EntitySet Name="SAP__UnitsOfMeasure" EntityType="LORD_MY_QUOTATION_SRV.SAP__UnitOfMeasure" sap:content-version="1"/>
+                <EntitySet Name="SAP__MyDocumentDescriptions" EntityType="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription" sap:content-version="1"/>
+                <EntitySet Name="SAP__FormatSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__Format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFStandardSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__PDFStandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__TableColumnsSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__TableColumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__CoverPageSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__CoverPage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__SignatureSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__Signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__HierarchySet" EntityType="LORD_MY_QUOTATION_SRV.SAP__Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFHeaderSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__PDFHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__PDFFooterSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__PDFFooter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="SAP__ValueHelpSet" EntityType="LORD_MY_QUOTATION_SRV.SAP__ValueHelp" sap:content-version="1"/>
+                <EntitySet Name="NoteSet" EntityType="LORD_MY_QUOTATION_SRV.Note" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="CountrySet" EntityType="LORD_MY_QUOTATION_SRV.Country" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MaterialPriceSet" EntityType="LORD_MY_QUOTATION_SRV.MaterialPrice" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="LORD_MY_QUOTATION_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="QuotationHeaderSet" EntityType="LORD_MY_QUOTATION_SRV.QuotationHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MessageSet" EntityType="LORD_MY_QUOTATION_SRV.Message" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="OutputSet" EntityType="LORD_MY_QUOTATION_SRV.Output" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ActionSet" EntityType="LORD_MY_QUOTATION_SRV.Action" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ScheduleLineSet" EntityType="LORD_MY_QUOTATION_SRV.ScheduleLine" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <AssociationSet Name="to_FooterSet" Association="LORD_MY_QUOTATION_SRV.to_Footer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Footer"/>
+                    <End EntitySet="SAP__PDFFooterSet" Role="ToRole_to_Footer"/>
+                </AssociationSet>
+                <AssociationSet Name="to_headerSet" Association="LORD_MY_QUOTATION_SRV.to_header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_header"/>
+                    <End EntitySet="SAP__PDFHeaderSet" Role="ToRole_to_header"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationItemMaterialUoMSet" Association="LORD_MY_QUOTATION_SRV.QuotationItemMaterialUoM" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationItemSet" Role="FromRole_QuotationItemMaterialUoM"/>
+                    <End EntitySet="MaterialUoMSet" Role="ToRole_QuotationItemMaterialUoM"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialDetailsSet" Association="LORD_MY_QUOTATION_SRV.MaterialDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="MaterialSet" Role="FromRole_MaterialDetails"/>
+                    <End EntitySet="MaterialDetailSet" Role="ToRole_MaterialDetails"/>
+                </AssociationSet>
+                <AssociationSet Name="to_formatSet" Association="LORD_MY_QUOTATION_SRV.to_format" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_format"/>
+                    <End EntitySet="SAP__FormatSet" Role="ToRole_to_format"/>
+                </AssociationSet>
+                <AssociationSet Name="ActionQuotationHeaderSet" Association="LORD_MY_QUOTATION_SRV.ActionQuotationHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ActionSet" Role="FromRole_ActionQuotationHeader"/>
+                    <End EntitySet="QuotationHeaderSet" Role="ToRole_ActionQuotationHeader"/>
+                </AssociationSet>
+                <AssociationSet Name="to_pdfstandardSet" Association="LORD_MY_QUOTATION_SRV.to_pdfstandard" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_pdfstandard"/>
+                    <End EntitySet="SAP__PDFStandardSet" Role="ToRole_to_pdfstandard"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationItemPricingConditionsSet" Association="LORD_MY_QUOTATION_SRV.QuotationItemPricingConditions" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationItemSet" Role="FromRole_QuotationItemPricingConditions"/>
+                    <End EntitySet="PricingConditionSet" Role="ToRole_QuotationItemPricingConditions"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationitemScheduleLineSet" Association="LORD_MY_QUOTATION_SRV.QuotationitemScheduleLine" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationItemSet" Role="FromRole_QuotationitemScheduleLine"/>
+                    <End EntitySet="ScheduleLineSet" Role="ToRole_QuotationitemScheduleLine"/>
+                </AssociationSet>
+                <AssociationSet Name="MaterialUoMsSet" Association="LORD_MY_QUOTATION_SRV.MaterialUoMs" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="MaterialDetailSet" Role="FromRole_MaterialUoMs"/>
+                    <End EntitySet="MaterialUoMSet" Role="ToRole_MaterialUoMs"/>
+                </AssociationSet>
+                <AssociationSet Name="to_tablecolumnsSet" Association="LORD_MY_QUOTATION_SRV.to_tablecolumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_tablecolumns"/>
+                    <End EntitySet="SAP__TableColumnsSet" Role="ToRole_to_tablecolumns"/>
+                </AssociationSet>
+                <AssociationSet Name="to_signatureSet" Association="LORD_MY_QUOTATION_SRV.to_signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_signature"/>
+                    <End EntitySet="SAP__SignatureSet" Role="ToRole_to_signature"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderAttachmentsSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderAttachments" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderAttachments"/>
+                    <End EntitySet="AttachmentSet" Role="ToRole_QuotationHeaderAttachments"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderPartnersSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderPartners" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderPartners"/>
+                    <End EntitySet="PartnerSet" Role="ToRole_QuotationHeaderPartners"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderNotesSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderNotes" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderNotes"/>
+                    <End EntitySet="NoteSet" Role="ToRole_QuotationHeaderNotes"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationQuotationHeaderSet" Association="LORD_MY_QUOTATION_SRV.QuotationQuotationHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationSet" Role="FromRole_QuotationQuotationHeader"/>
+                    <End EntitySet="QuotationHeaderSet" Role="ToRole_QuotationQuotationHeader"/>
+                </AssociationSet>
+                <AssociationSet Name="to_coverpageSet" Association="LORD_MY_QUOTATION_SRV.to_coverpage" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_coverpage"/>
+                    <End EntitySet="SAP__CoverPageSet" Role="ToRole_to_coverpage"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderQuotationItemsSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderQuotationItems" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderQuotationItems"/>
+                    <End EntitySet="QuotationItemSet" Role="ToRole_QuotationHeaderQuotationItems"/>
+                </AssociationSet>
+                <AssociationSet Name="ActionMessagesSet" Association="LORD_MY_QUOTATION_SRV.ActionMessages" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ActionSet" Role="FromRole_ActionMessages"/>
+                    <End EntitySet="MessageSet" Role="ToRole_ActionMessages"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderPricingConditionsSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderPricingConditions" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderPricingConditions"/>
+                    <End EntitySet="PricingConditionSet" Role="ToRole_QuotationHeaderPricingConditions"/>
+                </AssociationSet>
+                <AssociationSet Name="QuotationHeaderOutputSet" Association="LORD_MY_QUOTATION_SRV.QuotationHeaderOutput" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="QuotationHeaderSet" Role="FromRole_QuotationHeaderOutput"/>
+                    <End EntitySet="OutputSet" Role="ToRole_QuotationHeaderOutput"/>
+                </AssociationSet>
+                <AssociationSet Name="to_HierarchySet" Association="LORD_MY_QUOTATION_SRV.to_Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_Hierarchy"/>
+                    <End EntitySet="SAP__HierarchySet" Role="ToRole_to_Hierarchy"/>
+                </AssociationSet>
+                <FunctionImport Name="GetMaterialPrice" ReturnType="LORD_MY_QUOTATION_SRV.MaterialPrice" EntitySet="MaterialPriceSet" m:HttpMethod="GET" sap:action-for="LORD_MY_QUOTATION_SRV.MaterialUoM">
+                    <Parameter Name="MaterialId" Type="Edm.String" Mode="In" MaxLength="10" sap:label="SD Document"/>
+                    <Parameter Name="SalesOrganization" Type="Edm.String" Mode="In" MaxLength="4" sap:label="Sales Org."/>
+                    <Parameter Name="DistributionChannel" Type="Edm.String" Mode="In" MaxLength="2" sap:label="Distr. Channel"/>
+                    <Parameter Name="Division" Type="Edm.String" Mode="In" MaxLength="2" sap:label="Division"/>
+                    <Parameter Name="Customer" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Customer"/>
+                    <Parameter Name="UoM" Type="Edm.String" Mode="In" MaxLength="3" sap:label="Sales Unit"/>
+                </FunctionImport>
+                <FunctionImport Name="PerformQuotationOutput" ReturnType="Collection(LORD_MY_QUOTATION_SRV.OutputMessageCT)" m:HttpMethod="POST">
+                    <Parameter Name="Title" Type="Edm.String" Mode="In" MaxLength="68"/>
+                    <Parameter Name="QuotationID" Type="Edm.String" Mode="In" MaxLength="10"/>
+                    <Parameter Name="OutputType" Type="Edm.String" Mode="In" MaxLength="4"/>
+                    <Parameter Name="MediumType" Type="Edm.String" Mode="In" MaxLength="1"/>
+                    <Parameter Name="Resend" Type="Edm.Boolean" Mode="In" sap:label="Indicator"/>
+                </FunctionImport>
+                <FunctionImport Name="GetValueHelp" ReturnType="Collection(LORD_MY_QUOTATION_SRV.ValueHelp)" m:HttpMethod="GET">
+                    <Parameter Name="EntityType" Type="Edm.String" Mode="In" MaxLength="40"/>
+                    <Parameter Name="PropertyName" Type="Edm.String" Mode="In" MaxLength="40"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.LORD_MY_QUOTATION_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="./$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="SAP__MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.SAP__DocumentDescription">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__MyDocumentDescriptions"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__Currency/CurrencyCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__UnitOfMeasure/UnitCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.Text" Path="Text"/>
+                <Annotation Term="SAP__common.UnitSpecificScale" Path="DecimalPlaces"/>
+                <Annotation Term="SAP__CodeList.StandardCode" Path="ISOCode"/>
+                <Annotation Term="SAP__CodeList.ExternalCode" Path="ExternalCode"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__UnitOfMeasure" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.AlternateKeys">
+                    <Collection>
+                        <Record>
+                            <PropertyValue Property="Key">
+                                <Collection>
+                                    <Record>
+                                        <PropertyValue Property="Name" Path="ExternalCode"/>
+                                        <PropertyValue Property="Alias" String="ExternalCode"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription/CreatedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__DocumentDescription/CreatedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__Format/FitToPage/ErrorRecoveryBehavior" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="../../../../SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27ErrorRecoveryBehaviour%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__Format/FontName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__Format/PaperSize" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27PaperSize%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFHeader/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFHeader/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFHeader/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFFooter/Left" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFFooter/Right" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__PDFFooter/Center" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HeaderFooter%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__Format/Orientation" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27FontName%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="LORD_MY_QUOTATION_SRV.SAP__TableColumns/HorizontalAlignment" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Record>
+                        <PropertyValue Property="Url" String="./$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="SAP__ValueHelpSet?$filter=VALUEHELP%20eq%20%27HorizontalAlignment%27"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+            </Annotations>
+            <atom:link rel="self" href="https://sapsss.hostlogic.hu:443/sap/opu/odata/sap/LORD_MY_QUOTATION_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://sapsss.hostlogic.hu:443/sap/opu/odata/sap/LORD_MY_QUOTATION_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

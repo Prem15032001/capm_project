@@ -1,0 +1,21 @@
+{
+  "xsappname" : "ztech",
+  "tenant-mode" : "dedicated",
+  "scopes": [
+    {
+      "name" : "$XSAPPNAME.admin",
+      "description" : "Administrator"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name" : "Admin",
+      "description" : "Administrator",
+      "scope-references" : [
+        "$XSAPPNAME.admin"
+      ]
+    }
+  ],
+  "authorities-inheritance": false
+}

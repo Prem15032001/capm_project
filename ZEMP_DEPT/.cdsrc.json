@@ -1,0 +1,20 @@
+{
+  "requires": {
+    "auth": {
+      "kind": "basic",
+      "users": {
+        "risk.viewer@tester.sap.com": {
+          "password": "initial",
+          "ID": "riskviewer",
+          "roles": ["RiskViewer"]
+        },
+        "risk.manager@tester.sap.com": {
+          "password": "initial",
+          "ID": "riskmanager",
+          "roles": ["RiskManager"]
+        }
+      }
+    }
+  }
+}
+ 
